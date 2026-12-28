@@ -1,0 +1,6 @@
+case1 happy: result=draft-1 history=1 approved=True PASS
+case2 exhaustion: returned=['d1'] history=3 ratings=['FAIR', 'FAIR', 'FAIR'] approved=False PASS
+case3 poor-but-no-improvement: exits attempt=1, gate blocks PASS
+case4 best-tracking: returned=['fair-draft'] history=3 PASS
+case5 replay: ['FAIR', 'GOOD'] == ['FAIR', 'GOOD'] PASS
+ALL PASS
