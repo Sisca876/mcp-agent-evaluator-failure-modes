@@ -72,6 +72,17 @@ async def main():
     hb=[h["evaluation_result"].rating.name for h in b.refinement_history]
     assert ha==hb==["FAIR","GOOD"]
     print(f"case5 replay: {ha} == {hb} PASS")
+    # 6 acceptance truth table: rating x needs_improvement (min_rating=GOOD)
+    rows=[]
+    for rating in [QualityRating.POOR, QualityRating.FAIR, QualityRating.GOOD, QualityRating.EXCELLENT]:
+        for ni in [True, False]:
+            loop, result = await run(["d1","d2","d3","d4"], [rating]*9, max_refinements=3, ni=ni)
+            exits_early = len(loop.refinement_history) == 1
+            expected_early = rating.value >= QualityRating.GOOD.value or not ni
+            assert exits_early == expected_early, (rating, ni, len(loop.refinement_history))
+            assert approved(loop) == (rating.value >= QualityRating.GOOD.value), (rating, ni)
+            rows.append(f"{rating.name}/ni={ni}:history={len(loop.refinement_history)},gate={approved(loop)}")
+    print("case6 truth-table: " + " ".join(rows) + " PASS")
     print("ALL PASS")
 
 asyncio.run(main())

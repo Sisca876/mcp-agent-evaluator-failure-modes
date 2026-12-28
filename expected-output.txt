@@ -3,4 +3,5 @@ case2 exhaustion: returned=['d1'] history=3 ratings=['FAIR', 'FAIR', 'FAIR'] app
 case3 poor-but-no-improvement: exits attempt=1, gate blocks PASS
 case4 best-tracking: returned=['fair-draft'] history=3 PASS
 case5 replay: ['FAIR', 'GOOD'] == ['FAIR', 'GOOD'] PASS
+case6 truth-table: POOR/ni=True:history=3,gate=False POOR/ni=False:history=1,gate=False FAIR/ni=True:history=3,gate=False FAIR/ni=False:history=1,gate=False GOOD/ni=True:history=1,gate=True GOOD/ni=False:history=1,gate=True EXCELLENT/ni=True:history=1,gate=True EXCELLENT/ni=False:history=1,gate=True PASS
 ALL PASS

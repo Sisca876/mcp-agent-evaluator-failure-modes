@@ -11,7 +11,7 @@ pip install -r requirements.txt
 python proof.py
 ```
 
-Expected output: see `expected-output.txt` (5/5 PASS, ends with `ALL PASS`).
+Expected output: see `expected-output.txt` (6/6 PASS, ends with `ALL PASS`).
 
 Install note (reproduced 28 Dec 2026): a fresh `pip install mcp-agent`
 pulled mcp 2.x and import failed (`mcp.server.fastmcp` renamed).
@@ -31,6 +31,10 @@ pulled mcp 2.x and import failed (`mcp.server.fastmcp` renamed).
    the last one. Good, but readers must know which draft they shipped.
 5. **Replay determinism** — the same scripted ratings produce the same
    refinement history twice.
+6. **Acceptance truth table** — every rating (POOR/FAIR/GOOD/EXCELLENT)
+   × `needs_improvement` (true/false) asserted: the loop exits early in
+   6 of 8 combinations, but the hard gate approves only the 4 where
+   rating >= GOOD. The other two early exits are the silent-ship trap.
 
 ## The hard gate
 
